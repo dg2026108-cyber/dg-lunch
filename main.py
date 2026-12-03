@@ -27,11 +27,15 @@ menus = [
 ]
 
 # ---------------------------------
-# 3. 하트 개수 초기화
+# 3. 하트와 싫어요 개수 초기화
 # ---------------------------------
-# 처음 실행할 때 메뉴별 하트 개수를 0으로 설정합니다.
 if "hearts" not in st.session_state:
     st.session_state.hearts = {
+        menu: 0 for menu in menus
+    }
+
+if "dislikes" not in st.session_state:
+    st.session_state.dislikes = {
         menu: 0 for menu in menus
     }
 
@@ -41,24 +45,23 @@ if "hearts" not in st.session_state:
 st.title("💗 두근두근 급식실")
 st.subheader("12월 3일 (목) 점심 메뉴 🍽️")
 
-st.write("오늘 가장 좋아하는 급식 메뉴에 하트를 눌러 주세요!")
+st.write("좋아하는 메뉴에는 ❤️ 싫어하는 메뉴에는 💔를 눌러 주세요!")
 
 st.divider()
 
 # ---------------------------------
-# 5. 메뉴와 하트 버튼 출력
+# 5. 메뉴와 좋아요 / 싫어요 버튼 출력
 # ---------------------------------
 for i, menu in enumerate(menus):
 
-    # 메뉴와 버튼을 나란히 배치합니다.
-    col1, col2 = st.columns([4, 1])
+    # 메뉴 이름과 버튼을 배치합니다.
+    col1, col2, col3 = st.columns([3, 1, 1])
 
     with col1:
-        # 메뉴 이름을 한 줄씩 보여 줍니다.
         st.write(f"🍴 {menu}")
 
     with col2:
-        # 버튼을 누르면 해당 메뉴의 하트가 1 증가합니다.
+        # 좋아요 버튼
         if st.button(
             f"❤️ {st.session_state.hearts[menu]}",
             key=f"heart_{i}",
@@ -67,8 +70,20 @@ for i, menu in enumerate(menus):
             st.session_state.hearts[menu] += 1
             st.rerun()
 
+    with col3:
+        # 싫어요 버튼
+        if st.button(
+            f"💔 {st.session_state.dislikes[menu]}",
+            key=f"dislike_{i}",
+            use_container_width=True
+        ):
+            st.session_state.dislikes[menu] += 1
+            st.rerun()
+
 # ---------------------------------
 # 6. 마무리 안내
 # ---------------------------------
 st.divider()
-st.caption("💗 여러분의 하트로 오늘의 인기 메뉴를 만들어 주세요!")
+
+st.caption("💗 좋아하는 메뉴와 싫어하는 메뉴를 자유롭게 표현해 보세요!")
+
