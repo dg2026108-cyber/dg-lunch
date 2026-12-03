@@ -75,15 +75,11 @@ for i, menu in enumerate(menus):
 
     menu_name = menu["name"]
 
-    # 메뉴 사진, 이름, 좋아요, 싫어요 영역
     col1, col2, col3, col4 = st.columns([1, 3, 1, 1])
 
     with col1:
         # 메뉴 사진 표시
-        st.image(
-            menu["image"],
-            width=65
-        )
+        st.image(menu["image"], width=65)
 
     with col2:
         # 메뉴 이름 표시
@@ -111,9 +107,56 @@ for i, menu in enumerate(menus):
             st.rerun()
 
 # ---------------------------------
-# 6. 마무리 안내
+# 6. 인기 메뉴 1위 계산
+# ---------------------------------
+
+# 가장 많은 좋아요 개수 찾기
+max_likes = max(st.session_state.hearts.values())
+
+# 좋아요가 가장 많은 메뉴 찾기
+best_menus = [
+    name for name, count in st.session_state.hearts.items()
+    if count == max_likes
+]
+
+# 가장 많은 싫어요 개수 찾기
+max_dislikes = max(st.session_state.dislikes.values())
+
+# 싫어요가 가장 많은 메뉴 찾기
+worst_menus = [
+    name for name, count in st.session_state.dislikes.items()
+    if count == max_dislikes
+]
+
+# ---------------------------------
+# 7. 인기 메뉴 결과 보여주기
 # ---------------------------------
 st.divider()
 
-st.caption("💗 여러분의 하트로 오늘의 인기 메뉴를 만들어 주세요!")
+st.title("🏆 오늘의 급식 순위")
+
+# 좋아요 1위
+st.subheader("❤️ 가장 좋아하는 메뉴 1위")
+
+if max_likes == 0:
+    st.info("아직 좋아요 투표가 없어요!")
+else:
+    for name in best_menus:
+        st.success(f"🥇 {name} ({max_likes}표)")
+
+# 싫어요 1위
+st.subheader("💔 가장 싫어하는 메뉴 1위")
+
+if max_dislikes == 0:
+    st.info("아직 싫어요 투표가 없어요!")
+else:
+    for name in worst_menus:
+        st.error(f"🥇 {name} ({max_dislikes}표)")
+
+# ---------------------------------
+# 8. 마무리 안내
+# ---------------------------------
+st.divider()
+
+st.caption("💗 여러분의 투표로 만들어지는 오늘의 급식 순위!")
 st.caption("🍽️ 두근두근 급식실에서 즐거운 점심시간 보내세요!")
